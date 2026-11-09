@@ -752,6 +752,48 @@ section[id] {
 
 .cert-actions .cert-btn { margin-top: 0; }
 
+/* Botones de los certificados de Oracle (certificado + insignia): borde más marcado */
+.cert-actions .cert-btn {
+    border-width: 2px;
+    box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.cert-actions .cert-btn:hover {
+    box-shadow: 0 8px 22px var(--accent-glow), 0 0 0 3px var(--accent-glow);
+}
+
+/* Texto que no se puede seleccionar (ni se pinta de azul al hacer clic/arrastrar):
+   fechas, nombres de institución y botones. Los títulos de los certificados SÍ se pueden seleccionar. */
+.cert-group-title,
+.cert-date,
+.cert-btn,
+.cert-more-btn,
+.hero-action-btns a,
+#btn-submit,
+.footer-minimal {
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+/* Campos vacíos: el texto de ejemplo (ejemplo@correo.com, Escribe aquí tu mensaje...) no se pinta al seleccionar.
+   Al escribir, el texto del usuario se selecciona con normalidad. */
+.form-input:placeholder-shown::selection {
+    background: transparent;
+    color: inherit;
+}
+
+/* Botones de certificados: contorno normal; al pasar el cursor se rellenan y suben (igual en todos) */
+.cert-btn,
+.btn-outline-rose.cert-more-btn {
+    background: transparent;
+}
+
+.cert-btn:hover,
+.btn-outline-rose.cert-more-btn:hover {
+    background: var(--accent-glow);
+    transform: translateY(-3px);
+}
+
 /* Grupos por institución (orden alfabético) */
 .cert-group {
     margin-top: 34px;
