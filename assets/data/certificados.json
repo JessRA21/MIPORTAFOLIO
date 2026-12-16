@@ -1,0 +1,225 @@
+{
+  "certificados": [
+    {
+      "id": "accenture-dominando-el-prompting",
+      "institucion": "Accenture",
+      "icono": "mortarboard-fill",
+      "titulo": {
+        "es": "Dominando el Prompting",
+        "en": "Mastering Prompting"
+      },
+      "fecha": "2026-07-01",
+      "tipo": "certificado",
+      "archivo": "assets/PDF/Accenture/certificado_Learning_to_Earning - (Dominando el Prompting).pdf"
+    },
+    {
+      "id": "accenture-introduccion-a-la-ia-generativa",
+      "institucion": "Accenture",
+      "icono": "mortarboard-fill",
+      "titulo": {
+        "es": "Introducción a la IA Generativa",
+        "en": "Introduction to Generative AI"
+      },
+      "fecha": "2026-07-01",
+      "tipo": "certificado",
+      "archivo": "assets/PDF/Accenture/certificado_Learning_to_Earning - (Introducción a la IA Generativa).pdf"
+    },
+    {
+      "id": "accenture-introduccion-java",
+      "institucion": "Accenture",
+      "icono": "mortarboard-fill",
+      "titulo": {
+        "es": "Introducción Java",
+        "en": "Introduction to Java"
+      },
+      "fecha": "2026-06-25",
+      "tipo": "certificado",
+      "archivo": "assets/PDF/Accenture/certificado_Learning_to_Earning - (Introducción Java).pdf"
+    },
+    {
+      "id": "accenture-navega-de-forma-segura-en-internet",
+      "institucion": "Accenture",
+      "icono": "mortarboard-fill",
+      "titulo": {
+        "es": "Navega de Forma Segura en Internet",
+        "en": "Browse the Internet Safely"
+      },
+      "fecha": "2026-07-01",
+      "tipo": "certificado",
+      "archivo": "assets/PDF/Accenture/certificado_Learning_to_Earning - (Navega de Forma Segura en Internet).pdf"
+    },
+    {
+      "id": "accenture-trabajar-online",
+      "institucion": "Accenture",
+      "icono": "mortarboard-fill",
+      "titulo": {
+        "es": "Trabajar Online",
+        "en": "Working Online"
+      },
+      "fecha": "2026-08-03",
+      "tipo": "certificado",
+      "archivo": "assets/PDF/Accenture/certificado_Learning_to_Earning - (Trabajar Online).pdf"
+    },
+    {
+      "id": "cisco-gestion-de-amenazas-ciberneticas",
+      "institucion": "Cisco",
+      "icono": "router-fill",
+      "titulo": {
+        "es": "Gestión de Amenazas Cibernéticas",
+        "en": "Cyber Threat Management"
+      },
+      "fecha": "2024-11-20",
+      "tipo": "certificado",
+      "archivo": "assets/PDF/Cisco/Cisco Networking Academy - (Gestión de Amenazas Cibernéticas).pdf"
+    },
+    {
+      "id": "generation-mexico-desarrolladora-java-full-stack",
+      "institucion": "Generation México",
+      "icono": "code-slash",
+      "titulo": {
+        "es": "Desarrolladora Java Full Stack",
+        "en": "Java Full Stack Developer"
+      },
+      "fecha": "2026-10-26",
+      "tipo": "certificado",
+      "archivo": "assets/PDF/Generation México/Generation México - (Desarrolladora Java Full Stack).pdf"
+    },
+    {
+      "id": "generation-mexico-java-full-stack-developer-aifyc-institute-texas",
+      "institucion": "Generation México",
+      "icono": "award-fill",
+      "titulo": {
+        "es": "Java Full Stack Developer (AIFYC Institute Texas)",
+        "en": "Java Full Stack Developer Accreditation (AIFYC Institute Texas)"
+      },
+      "fecha": "2026-11-06",
+      "tipo": "certificado",
+      "archivo": "assets/PDF/Aifyc/Aifyc - (Java Full Stack Developer).pdf"
+    },
+    {
+      "id": "grasshopper-fundamentos-de-codificacion-ii",
+      "institucion": "Grasshopper",
+      "icono": "code-slash",
+      "titulo": {
+        "es": "Fundamentos de codificación II",
+        "en": "Coding Fundamentals II"
+      },
+      "fecha": "",
+      "tipo": "certificado",
+      "archivo": "assets/PDF/Grasshopper/Grasshopper - (Fundamentos de codificación II).pdf"
+    },
+    {
+      "id": "oracle-certificacion-en-fundamentos-de-inteligencia-artificial-de-oracle-cloud-i",
+      "institucion": "Oracle",
+      "icono": "cpu-fill",
+      "titulo": {
+        "es": "Certificación en Fundamentos de Inteligencia Artificial de Oracle Cloud Infrastructure 2025",
+        "en": "Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate"
+      },
+      "fecha": "2025-09-29",
+      "tipo": "certificado",
+      "archivo": "assets/PDF/Oracle/Oracle - (Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate).pdf",
+      "insignia": "assets/PDF/Oracle/Insignia - (Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate).jpg"
+    },
+    {
+      "id": "oracle-certificacion-en-fundamentos-de-oracle-cloud-infrastructure-2024",
+      "institucion": "Oracle",
+      "icono": "cpu-fill",
+      "titulo": {
+        "es": "Certificación en Fundamentos de Oracle Cloud Infrastructure 2024",
+        "en": "Oracle Cloud Infrastructure 2024 Certified Foundations Associate"
+      },
+      "fecha": "2025-01-28",
+      "tipo": "certificado",
+      "archivo": "assets/PDF/Oracle/Oracle - (Oracle Cloud Infrastructure 2024 Certified Foundations Associate).pdf",
+      "insignia": "assets/PDF/Oracle/Insignia - (Oracle Cloud Infrastructure 2024 Certified Foundations Associate).jpg"
+    },
+    {
+      "id": "oracle-certificacion-en-fundamentos-de-oracle-cloud-infrastructure-2025",
+      "institucion": "Oracle",
+      "icono": "cloud-check-fill",
+      "titulo": {
+        "es": "Certificación en Fundamentos de Oracle Cloud Infrastructure 2025",
+        "en": "Oracle Cloud Infrastructure 2025 Certified Foundations Associate"
+      },
+      "fecha": "2025-11-12",
+      "tipo": "certificado",
+      "archivo": "assets/PDF/Oracle/Oracle - (Oracle Cloud Infrastructure 2025 Certified Foundations Associate).pdf",
+      "insignia": "assets/PDF/Oracle/Insignia - (Oracle Cloud Infrastructure 2025 Certified Foundations Associate).jpg"
+    },
+    {
+      "id": "oracle-certificacion-en-fundamentos-de-oracle-data-platform-2025",
+      "institucion": "Oracle",
+      "icono": "cpu-fill",
+      "titulo": {
+        "es": "Certificación en Fundamentos de Oracle Data Platform 2025",
+        "en": "Oracle Data Platform 2025 Certified Foundations Associate"
+      },
+      "fecha": "2025-09-29",
+      "tipo": "certificado",
+      "archivo": "assets/PDF/Oracle/Oracle - (Oracle Data Platform 2025 Certified Foundations Associate).pdf",
+      "insignia": "assets/PDF/Oracle/Insignia - (Oracle Data Platform 2025 Certified Foundations Associate).jpg"
+    },
+    {
+      "id": "oracle-certificacion-profesional-en-inteligencia-artificial-generativa-de-oracle",
+      "institucion": "Oracle",
+      "icono": "cpu-fill",
+      "titulo": {
+        "es": "Certificación Profesional en Inteligencia Artificial Generativa de Oracle Cloud Infrastructure 2025",
+        "en": "Oracle Cloud Infrastructure 2025 Certified Generative AI Professional"
+      },
+      "fecha": "2025-10-03",
+      "tipo": "certificado",
+      "archivo": "assets/PDF/Oracle/Oracle - (Oracle Cloud Infrastructure 2025 Certified Generative AI Professional).pdf",
+      "insignia": "assets/PDF/Oracle/Insignia - (Oracle Cloud Infrastructure 2025 Certified Generative AI Professional).jpg"
+    },
+    {
+      "id": "santander-fundamentos-de-chatgpt",
+      "institucion": "Santander",
+      "icono": "award-fill",
+      "titulo": {
+        "es": "Fundamentos de ChatGPT",
+        "en": "ChatGPT Fundamentals"
+      },
+      "fecha": "2025-08-08",
+      "tipo": "certificado",
+      "archivo": "assets/PDF/Santander/Santander Open Academy - (Fundamentos de ChatGPT).pdf"
+    },
+    {
+      "id": "santander-fundamentos-de-nube-aws",
+      "institucion": "Santander",
+      "icono": "award-fill",
+      "titulo": {
+        "es": "Fundamentos de Nube AWS",
+        "en": "AWS Cloud Fundamentals"
+      },
+      "fecha": "2025-03-30",
+      "tipo": "constancia",
+      "archivo": "assets/PDF/Santander/Santander - (Fundamentos de Nube AWS).pdf"
+    },
+    {
+      "id": "santander-pensamiento-critico-y-resolucion-de-problemas",
+      "institucion": "Santander",
+      "icono": "award-fill",
+      "titulo": {
+        "es": "Pensamiento crítico y resolución de problemas",
+        "en": "Critical Thinking and Problem Solving"
+      },
+      "fecha": "2025-04-29",
+      "tipo": "certificado",
+      "archivo": "assets/PDF/Santander/Santander Open Academy - (Pensamiento crítico y resolución de problemas).pdf"
+    },
+    {
+      "id": "the-good-hacker-curso-de-hacking-etico",
+      "institucion": "The Good Hacker",
+      "icono": "shield-lock-fill",
+      "titulo": {
+        "es": "Curso de Hacking Ético",
+        "en": "Ethical Hacking Course"
+      },
+      "fecha": "2026-11-05",
+      "tipo": "certificado",
+      "archivo": "assets/PDF/The Good Hacker/certificado-asistencia-jessica-angeles-resendiz-arroyo (The Good Hacker).pdf"
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title> Administrador | Certificaciones </title>
+    <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <div class="ambient-light-1"></div>
+    <div class="ambient-light-2"></div>
+
+    <nav class="glass-nav">
+        <div class="nav-logo">ADMINISTRADOR</div>
+        <div class="nav-links">
+            <button id="theme-toggle" class="nav-btn theme-btn" type="button" aria-label="Cambiar tema" title="Cambiar tema">
+                <i id="theme-icon" class="bi bi-moon-stars-fill btn-icon"></i>
+            </button>
+            <a href="index.html"> Volver al portafolio </a>
+        </div>
+    </nav>
+
+    <div class="admin-wrapper">
+
+        <!-- Conexión con la carpeta del proyecto -->
+         
+        <section class="glass-card admin-full">
+            <h2 class="section-title"> Certificaciones y Constancias </h2>
+            <p class="admin-lead"> 
+                Agrega tus certificados desde el formulario sin conectar nada: 
+                se guardan en este navegador y se muestran en tu portafolio. 
+                Si conectas la carpeta del proyecto, ves todos los certificados, 
+                los editas y publicas los nuevos en tu proyecto. 
+            </p>
+
+            <div class="admin-actions">
+                <button id="btn-connect" type="button" class="btn-primary-rose"><i class="bi bi-folder2-open"></i> Conectar carpeta (ver todos y publicar) </button>
+                <button id="btn-publish" type="button" class="btn-primary-rose" hidden><i class="bi bi-cloud-arrow-up"></i> Publicar en mi proyecto </button>
+            </div>
+            <div id="status" class="admin-status"><span class="dot"></span><span id="status-text"> Sin conectar </span></div>
+            <div id="msg" class="admin-msg" hidden></div>
+        </section>
+
+        <!-- Formulario -->
+
+            <section class="glass-card">
+                <h2 class="section-title" id="form-title"> Nuevo certificado </h2>
+                <form id="cert-form" class="admin-form" autocomplete="off">
+                    <div class="form-group">
+                        <label for="f-inst"><i class="bi bi-building"></i> Institución </label>
+                        <select id="f-inst" class="form-input" required></select>
+                    </div>
+
+                    <div class="form-group" id="new-inst-box" hidden>
+                        <label for="f-inst-new"><i class="bi bi-plus-circle"></i> Nombre de la nueva institución </label>
+                        <input id="f-inst-new" class="form-input" type="text" placeholder="Ej. Google">
+                    </div>
+
+                    <div class="admin-row">
+                        <div class="form-group">
+                            <label for="f-tipo"><i class="bi bi-patch-check"></i> Tipo </label>
+                            <select id="f-tipo" class="form-input">
+                                <option value="certificado"> Certificado </option>
+                                <option value="constancia"> Constancia </option>
+                                <option value="asistencia"> Constancia de asistencia </option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="f-fecha"><i class="bi bi-calendar-event"></i> Fecha </label>
+                            <input id="f-fecha" class="form-input" type="date">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="f-es"><i class="bi bi-fonts"></i> Nombre del certificado (en español) </label>
+                        <input id="f-es" class="form-input" type="text" required placeholder="Nombre del certificado">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="f-icon"><i class="bi bi-stars"></i> Ícono </label>
+                        <select id="f-icon" class="form-input"></select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="f-pdf"><i class="bi bi-file-earmark-pdf"></i> Archivo del certificado (PDF) </label>
+                        <input id="f-pdf" class="form-input" type="file" accept="application/pdf,image/*">
+                        <p class="admin-hint" id="pdf-hint"></p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="f-badge"><i class="bi bi-award"></i> Insignia (opcional, imagen) </label>
+                        <input id="f-badge" class="form-input" type="file" accept="image/*">
+                        <p class="admin-hint" id="badge-hint"></p>
+                    </div>
+
+                    <div class="admin-actions">
+                        <button id="btn-save" type="submit" class="btn-primary-rose"><i class="bi bi-check2-circle"></i> <span id="save-text"> Guardar certificado </span></button>
+                        <button id="btn-cancel" type="button" class="btn-outline-rose" hidden> Cancelar edición </button>
+                    </div>
+                </form>
+            </section>
+
+        <div class="admin-side">
+                <!-- Guía de íconos -->
+                <section class="glass-card">
+                    <h2 class="section-title">Íconos</h2>
+                    <p class="admin-lead">Así se ve cada ícono. Pulsa uno para elegirlo en el formulario.</p>
+                    <div id="icon-guide" class="icon-guide"></div>
+                </section>
+
+            <!-- Lista -->
+            
+            <section class="glass-card">
+                <h2 class="section-title">Registrados</h2>
+                <div id="list"><p class="admin-empty">Conecta la carpeta o agrega un certificado para verlos aquí.</p></div>
+            </section>
+        </div>
+    </div>
+
+    <footer class="footer-minimal">
+        <div class="row text-center small text-white-50 pt-1">
+            <div class="col-12">
+                <span data-i18n="footer-made"> Desarrollado con </span> <i class="bi bi-heart-fill text-danger mx-1"></i> <span data-i18n="footer-by"> por </span> <span class="fw-bold text-white"> Jessica Angeles Resendiz Arroyo </span>
+            </div>
+            <div class="col-12 mb-1" data-i18n="footer-rights">
+                &copy; 2026 MI PORTAFOLIO. Todos los derechos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/admin.js"></script>
+    
+</body>
+</html>

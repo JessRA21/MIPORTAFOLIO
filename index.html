@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title> Portafolio Innovador | Full Stack Developer </title>
+    <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -14,10 +17,12 @@
 <body>
 
     <!-- Fondo de gradientes flotantes en movimiento -->
+     
     <div class="ambient-light-1"></div>
     <div class="ambient-light-2"></div>
 
     <!-- Navegación Flotante -->
+
     <nav class="glass-nav">
         <div class="nav-logo" data-i18n="nav-logo">MI PORTAFOLIO</div>
         <div class="nav-links">
@@ -33,12 +38,26 @@
             <a href="#about" data-i18n="nav-about">Sobre Mí</a>
             <a href="#projects" data-i18n="nav-projects">Proyectos</a>
             <a href="#certificates" data-i18n="nav-certs">Certificaciones</a>
+
+            <!-- Acceso de administradora: solo se ve en el navegador donde ya abriste admin.html -->
+
+            <div class="nav-admin" id="nav-admin" hidden>
+                <button id="admin-toggle" class="nav-btn theme-btn admin-btn" type="button" aria-label="Perfil" title="Perfil" aria-haspopup="menu" aria-expanded="false" data-i18n-aria="admin-profile" data-i18n-title="admin-profile">
+                    <i class="bi bi-person-fill btn-icon"></i>
+                </button>
+                <div class="admin-menu" id="admin-menu" role="menu" hidden>
+                    <span class="admin-menu-title" data-i18n="admin-session">Sesión de administradora</span>
+                    <a href="admin.html" target="_blank" rel="noopener" role="menuitem" data-i18n="admin-open"><i class="bi bi-sliders"></i> Abrir administrador</a>
+                    <button type="button" id="admin-hide" role="menuitem" data-i18n="admin-hide"><i class="bi bi-eye-slash"></i> Ocultar este acceso</button>
+                </div>
+            </div>
         </div>
     </nav>
 
     <div class="main-wrapper">
 
         <!-- COLUMNA IZQUIERDA FIJA: Perfil -->
+
         <aside class="sidebar">
             <div class="glass-card profile-card">
                 <div class="profile-frame">
@@ -67,36 +86,48 @@
         </aside>
 
         <!-- COLUMNA DERECHA: Contenido -->
+
         <div class="content-column">
 
             <!-- Información Sobre Mí -->
+
             <section id="about" class="glass-card about-card">
                 <h2 class="section-title" data-i18n="nav-about">Sobre Mí</h2>
                 <p class="bio" data-i18n="hero-bio">
-                    Soy <strong> Jessica Angeles Resendiz Arroyo </strong>, Ingeniera especialista en el desarrollo de soluciones web y sistemas administrativos. Combino capacidad analítica, diseño cuidado y trabajo colaborativo, con experiencia en <strong>Java, Spring Boot, PHP, JavaScript y MySQL</strong>, además de certificación en <strong>Oracle Cloud e Inteligencia Artificial</strong>. Me enfoco en crear plataformas funcionales que optimizan procesos e impulsan el crecimiento organizacional.
+                    Soy <strong> Jessica Angeles Resendiz Arroyo </strong>
+                    , Ingeniera especialista en el desarrollo de soluciones web y 
+                    sistemas administrativos. Combino capacidad analítica, diseño 
+                    cuidado y trabajo colaborativo, con experiencia en <strong> 
+                    Java, Spring Boot, PHP, JavaScript y MySQL </strong> , además 
+                    de certificación en <strong> Oracle Cloud e Inteligencia Arti
+                    ficial </strong> . Me enfoco en crear plataformas funcionales 
+                    que optimizan procesos e impulsan el crecimiento organizacional.
                 </p>
             </section>
 
             <!-- Pila Tecnológica -->
+
             <section id="skills" class="glass-card skills-card">
                 <h2 class="section-title" data-i18n="skills-title"> Pila Tecnológica </h2>
                 <div class="skills-pill-container">
-                    <div class="skill-pill"><i class="bi bi-code-slash"></i> Java</div>
-                    <div class="skill-pill"><i class="bi bi-flower1"></i> Spring Boot</div>
-                    <div class="skill-pill"><i class="bi bi-filetype-php"></i> PHP</div>
-                    <div class="skill-pill"><i class="bi bi-database"></i> MySQL</div>
-                    <div class="skill-pill"><i class="bi bi-filetype-js"></i> JavaScript</div>
-                    <div class="skill-pill"><i class="bi bi-bootstrap"></i> Bootstrap 5</div>
-                    <div class="skill-pill"><i class="bi bi-git"></i> Git & GitHub</div>
+                    <div class="skill-pill"><i class="bi bi-code-slash"></i> Java </div>
+                    <div class="skill-pill"><i class="bi bi-flower1"></i> Spring Boot </div>
+                    <div class="skill-pill"><i class="bi bi-filetype-php"></i> PHP </div>
+                    <div class="skill-pill"><i class="bi bi-database"></i> MySQL </div>
+                    <div class="skill-pill"><i class="bi bi-filetype-js"></i> JavaScript </div>
+                    <div class="skill-pill"><i class="bi bi-bootstrap"></i> Bootstrap 5 </div>
+                    <div class="skill-pill"><i class="bi bi-git"></i> Git & GitHub </div>
                 </div>
             </section>
 
             <!-- Proyectos con Tarjetas Interactivas -->
+
             <section id="projects" class="projects-section">
                 <h2 class="section-title text-center" data-i18n="projects-title"> Proyectos Destacados </h2>
                 <div class="projects-asymmetric-grid">
 
                     <!-- Proyecto 1 -->
+
                     <article class="glass-card project-card-modern">
                         <div class="project-img-wrapper">
                             <img src="assets/img/ArroyoCode.jpg" alt="Proyecto Blog de Programación" data-i18n-alt="p1-alt">
@@ -124,6 +155,7 @@
                     </article>
 
                     <!-- Proyecto 2 -->
+
                     <article class="glass-card project-card-modern">
                         <div class="project-img-wrapper">
                             <img src="assets/img/SkateBros.jpg" alt="SkateBros">
@@ -150,6 +182,7 @@
                     </article>
 
                     <!-- Proyecto 3 -->
+                    
                     <article class="glass-card project-card-modern">
                         <div class="project-img-wrapper">
                             <img src="assets/img/Refactorización del Blog ArroyoCode.jpg" alt="Refactorización del Blog ArroyoCode">
@@ -178,6 +211,7 @@
                     </article>
 
                     <!-- Proyecto 4 -->
+
                     <article class="glass-card project-card-modern">
                         <div class="project-img-wrapper">
                             <img src="assets/img/Chispazo.jpg" alt="Chispazo">
@@ -207,6 +241,7 @@
                     </article>
 
                     <!-- Proyecto 5 -->
+                     
                     <article class="glass-card project-card-modern">
                         <div class="project-img-wrapper">
                             <img src="assets/img/Florería LOS ARROYO'S.jpg" alt="Florería LOS ARROYO'S">
@@ -237,283 +272,20 @@
             </section>
 
             <!-- Certificados y Constancias -->
+
             <section id="certificates" class="certs-section">
                 <h2 class="section-title" data-i18n="certs-title"> Certificaciones y Constancias </h2>
                 <p class="certs-subtitle" data-i18n="certs-subtitle"> Cursos y certificaciones que respaldan mi formación y mi aprendizaje continuo. </p>
-
-                <!-- Institución: Accenture -->
-                <div class="cert-group">
-                    <h3 class="cert-group-title"><i class="bi bi-building"></i> Accenture </h3>
-                    <div class="certs-grid">
-                        <article class="glass-card cert-card">
-                            <div class="cert-thumb"><i class="bi bi-mortarboard-fill"></i></div>
-                            <div class="cert-info">
-                                <h3 data-en="Mastering Prompting"> Dominando el Prompting </h3>
-                                <span class="cert-date"><i class="bi bi-calendar3"></i> <span class="cert-date-text">01 Jul 2026</span> </span>
-                                <a href="assets/PDF/Accenture/certificado_Learning_to_Earning - (Dominando el Prompting).pdf" class="btn-outline-rose cert-btn" target="_blank" rel="noopener noreferrer" data-i18n="cert-btn">
-                                    <i class="bi bi-patch-check-fill"></i> Ver certificado
-                                </a>
-                            </div>
-                        </article>
-
-                        <article class="glass-card cert-card">
-                            <div class="cert-thumb"><i class="bi bi-mortarboard-fill"></i></div>
-                            <div class="cert-info">
-                                <h3 data-en="Introduction to Generative AI"> Introducción a la IA Generativa </h3>
-                                <span class="cert-date"><i class="bi bi-calendar3"></i> <span class="cert-date-text">01 Jul 2026</span> </span>
-                                <a href="assets/PDF/Accenture/certificado_Learning_to_Earning - (Introducción a la IA Generativa).pdf" class="btn-outline-rose cert-btn" target="_blank" rel="noopener noreferrer" data-i18n="cert-btn">
-                                    <i class="bi bi-patch-check-fill"></i> Ver certificado
-                                </a>
-                            </div>
-                        </article>
-
-                        <article class="glass-card cert-card">
-                            <div class="cert-thumb"><i class="bi bi-mortarboard-fill"></i></div>
-                            <div class="cert-info">
-                                <h3 data-en="Introduction to Java"> Introducción Java </h3>
-                                <span class="cert-date"><i class="bi bi-calendar3"></i> <span class="cert-date-text">25 Jun 2026</span> </span>
-                                <a href="assets/PDF/Accenture/certificado_Learning_to_Earning - (Introducción Java).pdf" class="btn-outline-rose cert-btn" target="_blank" rel="noopener noreferrer" data-i18n="cert-btn">
-                                    <i class="bi bi-patch-check-fill"></i> Ver certificado
-                                </a>
-                            </div>
-                        </article>
-
-                        <article class="glass-card cert-card">
-                            <div class="cert-thumb"><i class="bi bi-mortarboard-fill"></i></div>
-                            <div class="cert-info">
-                                <h3 data-en="Browse the Internet Safely"> Navega de Forma Segura en Internet </h3>
-                                <span class="cert-date"><i class="bi bi-calendar3"></i> <span class="cert-date-text">01 Jul 2026</span> </span>
-                                <a href="assets/PDF/Accenture/certificado_Learning_to_Earning - (Navega de Forma Segura en Internet).pdf" class="btn-outline-rose cert-btn" target="_blank" rel="noopener noreferrer" data-i18n="cert-btn">
-                                    <i class="bi bi-patch-check-fill"></i> Ver certificado
-                                </a>
-                            </div>
-                        </article>
-
-                        <article class="glass-card cert-card">
-                            <div class="cert-thumb"><i class="bi bi-mortarboard-fill"></i></div>
-                            <div class="cert-info">
-                                <h3 data-en="Working Online"> Trabajar Online </h3>
-                                <span class="cert-date"><i class="bi bi-calendar3"></i> <span class="cert-date-text"> 03 Ago 2026 </span> </span>
-                                <a href="assets/PDF/Accenture/certificado_Learning_to_Earning - (Trabajar Online).pdf" class="btn-outline-rose cert-btn" target="_blank" rel="noopener noreferrer" data-i18n="cert-btn">
-                                    <i class="bi bi-patch-check-fill"></i> Ver certificado
-                                </a>
-                            </div>
-                        </article>
-                    </div>
-                </div>
-
-                <!-- Institución: Cisco -->
-                <div class="cert-group">
-                    <h3 class="cert-group-title"><i class="bi bi-building"></i> Cisco </h3>
-                    <div class="certs-grid">
-                        <article class="glass-card cert-card">
-                            <div class="cert-thumb"><i class="bi bi-router-fill"></i></div>
-                            <div class="cert-info">
-                                <h3 data-en="Cyber Threat Management"> Gestión de Amenazas Cibernéticas </h3>
-                                <span class="cert-date"><i class="bi bi-calendar3"></i> <span class="cert-date-text"> 20 Nov 2024 </span> </span>
-                                <a href="assets/PDF/Cisco/Cisco Networking Academy - (Gestión de Amenazas Cibernéticas).pdf" class="btn-outline-rose cert-btn" target="_blank" rel="noopener noreferrer" data-i18n="cert-btn">
-                                    <i class="bi bi-patch-check-fill"></i> Ver certificado
-                                </a>
-                            </div>
-                        </article>
-                    </div>
-                </div>
-
-                <!-- Institución: Generation México -->
-                <div class="cert-group">
-                    <h3 class="cert-group-title"><i class="bi bi-building"></i> Generation México </h3>
-                    <div class="certs-grid">
-                        <article class="glass-card cert-card">
-                            <div class="cert-thumb"><i class="bi bi-code-slash"></i></div>
-                            <div class="cert-info">
-                                <h3 data-en="Java Full Stack Developer"> Desarrolladora Java Full Stack </h3>
-                                <span class="cert-date"><i class="bi bi-calendar3"></i> <span class="cert-date-text"> 26 Oct 2026 </span> </span>
-                                <a href="assets/PDF/Generation México/Generation México - (Desarrolladora Java Full Stack).pdf" class="btn-outline-rose cert-btn" target="_blank" rel="noopener noreferrer" data-i18n="cert-btn">
-                                    <i class="bi bi-patch-check-fill"></i> Ver certificado
-                                </a>
-                            </div>
-                        </article>
-
-                        <article class="glass-card cert-card">
-                            <div class="cert-thumb"><i class="bi bi-award-fill"></i></div>
-                            <div class="cert-info">
-                                <h3 data-en="Java Full Stack Developer Accreditation (AIFYC Institute Texas)"> Java Full Stack Developer (AIFYC Institute Texas) </h3>
-                                <span class="cert-date"><i class="bi bi-calendar3"></i> <span class="cert-date-text">06 Nov 2026</span> </span>
-                                <a href="assets/PDF/Aifyc/Aifyc - (Java Full Stack Developer).pdf" class="btn-outline-rose cert-btn" target="_blank" rel="noopener noreferrer" data-i18n="cert-btn">
-                                    <i class="bi bi-patch-check-fill"></i> Ver certificado
-                                </a>
-                            </div>
-                        </article>
-                    </div>
-                </div>
-
-                <!-- Institución: Grasshopper -->
-                <div class="cert-group">
-                    <h3 class="cert-group-title"><i class="bi bi-building"></i> Grasshopper </h3>
-                    <div class="certs-grid">
-                        <article class="glass-card cert-card">
-                            <div class="cert-thumb"><i class="bi bi-code-slash"></i></div>
-                            <div class="cert-info">
-                                <h3 data-en="Coding Fundamentals II"> Fundamentos de codificación II </h3>
-                                <span class="cert-date"><i class="bi bi-calendar3"></i> <span class="cert-date-text" data-en="Month Year">Mes Año</span> </span>
-                                <a href="assets/PDF/Grasshopper/Grasshopper - (Fundamentos de codificación II).pdf" class="btn-outline-rose cert-btn" target="_blank" rel="noopener noreferrer" data-i18n="cert-btn">
-                                    <i class="bi bi-patch-check-fill"></i> Ver certificado
-                                </a>
-                            </div>
-                        </article>
-                    </div>
-                </div>
-
-                <!-- Institución: Oracle -->
-                <div class="cert-group">
-                    <h3 class="cert-group-title"><i class="bi bi-building"></i> Oracle </h3>
-                    <div class="certs-grid">
-                        <article class="glass-card cert-card">
-                            <div class="cert-thumb"><i class="bi bi-cpu-fill"></i></div>
-                            <div class="cert-info">
-                                <h3 data-en="Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate"> Certificación en Fundamentos de Inteligencia Artificial de Oracle Cloud Infrastructure 2025 </h3>
-                                <span class="cert-date"><i class="bi bi-calendar3"></i> <span class="cert-date-text">29 Sep 2025</span> </span>
-                                <div class="cert-actions">
-                                    <a href="assets/PDF/Oracle/Oracle - (Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate).pdf" class="btn-outline-rose cert-btn" target="_blank" rel="noopener noreferrer" data-i18n="cert-btn">
-                                    <i class="bi bi-patch-check-fill"></i> Ver certificado
-                                </a>
-                                    <a href="assets/PDF/Oracle/Insignia - (Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate).jpg" class="btn-outline-rose cert-btn" target="_blank" rel="noopener noreferrer" data-i18n="badge-btn">
-                                        <i class="bi bi-award"></i> Ver insignia
-                                    </a>
-                                </div>
-                            </div>
-                        </article>
-
-                        <article class="glass-card cert-card">
-                            <div class="cert-thumb"><i class="bi bi-cpu-fill"></i></div>
-                            <div class="cert-info">
-                                <h3 data-en="Oracle Cloud Infrastructure 2024 Certified Foundations Associate"> Certificación en Fundamentos de Oracle Cloud Infrastructure 2024 </h3>
-                                <span class="cert-date"><i class="bi bi-calendar3"></i> <span class="cert-date-text">28 Ene 2025</span> </span>
-                                <div class="cert-actions">
-                                    <a href="assets/PDF/Oracle/Oracle - (Oracle Cloud Infrastructure 2024 Certified Foundations Associate).pdf" class="btn-outline-rose cert-btn" target="_blank" rel="noopener noreferrer" data-i18n="cert-btn">
-                                    <i class="bi bi-patch-check-fill"></i> Ver certificado
-                                </a>
-                                    <a href="assets/PDF/Oracle/Insignia - (Oracle Cloud Infrastructure 2024 Certified Foundations Associate).jpg" class="btn-outline-rose cert-btn" target="_blank" rel="noopener noreferrer" data-i18n="badge-btn">
-                                        <i class="bi bi-award"></i> Ver insignia
-                                    </a>
-                                </div>
-                            </div>
-                        </article>
-
-                        <article class="glass-card cert-card">
-                            <div class="cert-thumb"><i class="bi bi-cloud-check-fill"></i></div>
-                            <div class="cert-info">
-                                <h3 data-en="Oracle Cloud Infrastructure 2025 Certified Foundations Associate"> Certificación en Fundamentos de Oracle Cloud Infrastructure 2025 </h3>
-                                <span class="cert-date"><i class="bi bi-calendar3"></i> <span class="cert-date-text">12 Nov 2025</span> </span>
-                                <div class="cert-actions">
-                                    <a href="assets/PDF/Oracle/Oracle - (Oracle Cloud Infrastructure 2025 Certified Foundations Associate).pdf" class="btn-outline-rose cert-btn" target="_blank" rel="noopener noreferrer" data-i18n="cert-btn">
-                                    <i class="bi bi-patch-check-fill"></i> Ver certificado
-                                </a>
-                                    <a href="assets/PDF/Oracle/Insignia - (Oracle Cloud Infrastructure 2025 Certified Foundations Associate).jpg" class="btn-outline-rose cert-btn" target="_blank" rel="noopener noreferrer" data-i18n="badge-btn">
-                                        <i class="bi bi-award"></i> Ver insignia
-                                    </a>
-                                </div>
-                            </div>
-                        </article>
-
-                        <article class="glass-card cert-card">
-                            <div class="cert-thumb"><i class="bi bi-cpu-fill"></i></div>
-                            <div class="cert-info">
-                                <h3 data-en="Oracle Data Platform 2025 Certified Foundations Associate"> Certificación en Fundamentos de Oracle Data Platform 2025 </h3>
-                                <span class="cert-date"><i class="bi bi-calendar3"></i> <span class="cert-date-text">29 Sep 2025</span> </span>
-                                <div class="cert-actions">
-                                    <a href="assets/PDF/Oracle/Oracle - (Oracle Data Platform 2025 Certified Foundations Associate).pdf" class="btn-outline-rose cert-btn" target="_blank" rel="noopener noreferrer" data-i18n="cert-btn">
-                                    <i class="bi bi-patch-check-fill"></i> Ver certificado
-                                </a>
-                                    <a href="assets/PDF/Oracle/Insignia - (Oracle Data Platform 2025 Certified Foundations Associate).jpg" class="btn-outline-rose cert-btn" target="_blank" rel="noopener noreferrer" data-i18n="badge-btn">
-                                        <i class="bi bi-award"></i> Ver insignia
-                                    </a>
-                                </div>
-                            </div>
-                        </article>
-
-                        <article class="glass-card cert-card">
-                            <div class="cert-thumb"><i class="bi bi-cpu-fill"></i></div>
-                            <div class="cert-info">
-                                <h3 data-en="Oracle Cloud Infrastructure 2025 Certified Generative AI Professional"> Certificación Profesional en Inteligencia Artificial Generativa de Oracle Cloud Infrastructure 2025 </h3>
-                                <span class="cert-date"><i class="bi bi-calendar3"></i> <span class="cert-date-text">03 Oct 2025</span> </span>
-                                <div class="cert-actions">
-                                    <a href="assets/PDF/Oracle/Oracle - (Oracle Cloud Infrastructure 2025 Certified Generative AI Professional).pdf" class="btn-outline-rose cert-btn" target="_blank" rel="noopener noreferrer" data-i18n="cert-btn">
-                                    <i class="bi bi-patch-check-fill"></i> Ver certificado
-                                </a>
-                                    <a href="assets/PDF/Oracle/Insignia - (Oracle Cloud Infrastructure 2025 Certified Generative AI Professional).jpg" class="btn-outline-rose cert-btn" target="_blank" rel="noopener noreferrer" data-i18n="badge-btn">
-                                        <i class="bi bi-award"></i> Ver insignia
-                                    </a>
-                                </div>
-                            </div>
-                        </article>
-                    </div>
-                </div>
-
-                <!-- Institución: Santander -->
-                <div class="cert-group">
-                    <h3 class="cert-group-title"><i class="bi bi-building"></i> Santander </h3>
-                    <div class="certs-grid">
-                        <article class="glass-card cert-card">
-                            <div class="cert-thumb"><i class="bi bi-award-fill"></i></div>
-                            <div class="cert-info">
-                                <h3 data-en="ChatGPT Fundamentals"> Fundamentos de ChatGPT </h3>
-                                <span class="cert-date"><i class="bi bi-calendar3"></i> <span class="cert-date-text">08 Ago 2025</span> </span>
-                                <a href="assets/PDF/Santander/Santander Open Academy - (Fundamentos de ChatGPT).pdf" class="btn-outline-rose cert-btn" target="_blank" rel="noopener noreferrer" data-i18n="cert-btn">
-                                    <i class="bi bi-patch-check-fill"></i> Ver certificado
-                                </a>
-                            </div>
-                        </article>
-
-                        <article class="glass-card cert-card">
-                            <div class="cert-thumb"><i class="bi bi-award-fill"></i></div>
-                            <div class="cert-info">
-                                <h3 data-en="AWS Cloud Fundamentals"> Fundamentos de Nube AWS </h3>
-                                <span class="cert-date"><i class="bi bi-calendar3"></i> <span class="cert-date-text">30 Mar 2025</span> </span>
-                                <a href="assets/PDF/Santander/Santander - (Fundamentos de Nube AWS).pdf" class="btn-outline-rose cert-btn" target="_blank" rel="noopener noreferrer" data-i18n="const-btn">
-                                    <i class="bi bi-patch-check-fill"></i> Ver constancia
-                                </a>
-                            </div>
-                        </article>
-
-                        <article class="glass-card cert-card">
-                            <div class="cert-thumb"><i class="bi bi-award-fill"></i></div>
-                            <div class="cert-info">
-                                <h3 data-en="Critical Thinking and Problem Solving"> Pensamiento crítico y resolución de problemas </h3>
-                                <span class="cert-date"><i class="bi bi-calendar3"></i> <span class="cert-date-text">29 Abr 2025</span> </span>
-                                <a href="assets/PDF/Santander/Santander Open Academy - (Pensamiento crítico y resolución de problemas).pdf" class="btn-outline-rose cert-btn" target="_blank" rel="noopener noreferrer" data-i18n="cert-btn">
-                                    <i class="bi bi-patch-check-fill"></i> Ver certificado
-                                </a>
-                            </div>
-                        </article>
-                    </div>
-                </div>
-
-                <!-- Institución: The Good Hacker -->
-                <div class="cert-group">
-                    <h3 class="cert-group-title"><i class="bi bi-building"></i> The Good Hacker </h3>
-                    <div class="certs-grid">
-                        <article class="glass-card cert-card">
-                            <div class="cert-thumb"><i class="bi bi-award-fill"></i></div>
-                            <div class="cert-info">
-                                <h3 data-en="Ethical Hacking Course"> Curso de Hacking Ético </h3>
-                                <span class="cert-date"><i class="bi bi-calendar3"></i> <span class="cert-date-text">05 Nov 2026</span> </span>
-                                <a href="assets/PDF/The Good Hacker/certificado-asistencia-jessica-angeles-resendiz-arroyo (The Good Hacker).pdf" class="btn-outline-rose cert-btn" target="_blank" rel="noopener noreferrer" data-i18n="cert-btn">
-                                    <i class="bi bi-patch-check-fill"></i> Ver certificado
-                                </a>
-                            </div>
-                        </article>
-                    </div>
-                </div>
-
             </section>
         </div>
 
         <!-- Sección de Contacto (ancho completo) -->
+
         <section id="contact" class="glass-card contact-card">
             <div class="contact-grid">
 
                 <!-- Columna Izquierda: Frase e Invitación -->
+
                 <div class="contact-quote-wrapper">
                     <span class="quote-tagline" data-i18n="contact-quote-tagline">HABLEMOS DE PROYECTOS</span>
                     <h2 class="quote-title" data-i18n="contact-quote-title"> Transformemos ideas complejas en código eficiente y elegante. </h2>
@@ -529,18 +301,19 @@
                 </div>
 
                 <!-- Columna Derecha: Formulario -->
+
                 <div class="contact-form-wrapper">
                     <h2 class="section-title text-start" data-i18n="contact-title"> Contáctame </h2>
                     <p class="contact-subtitle text-start" data-i18n="contact-subtitle"> Comparte tu correo electrónico y tu mensaje aquí para empezar a colaborar. </p>
                     <form id="contact-form" class="contact-form">
 
                         <div class="form-group">
-                            <label for="user-email" data-i18n="label-email"><i class="bi bi-envelope"></i> Tu correo electrónico</label>
+                            <label for="user-email" data-i18n="label-email"><i class="bi bi-envelope"></i> Tu correo electrónico </label>
                             <input type="email" id="user-email" name="user_email" class="form-input" placeholder="ejemplo@correo.com" required>
                         </div>
 
                         <div class="form-group">
-                            <label for="user-message" data-i18n="label-message"><i class="bi bi-chat-left-text"></i> Tu mensaje</label>
+                            <label for="user-message" data-i18n="label-message"><i class="bi bi-chat-left-text"></i> Tu mensaje </label>
                             <textarea id="user-message" name="message" class="form-input" rows="4" placeholder="Escribe aquí tu mensaje..." required></textarea>
                         </div>
 
@@ -558,7 +331,7 @@
     <footer class="footer-minimal">
         <div class="row text-center small text-white-50 pt-1">
             <div class="col-12">
-                <span data-i18n="footer-made">Desarrollado con</span> <i class="bi bi-heart-fill text-danger mx-1"></i> <span data-i18n="footer-by">por</span> <span class="fw-bold text-white">Jessica Angeles Resendiz Arroyo</span>
+                <span data-i18n="footer-made"> Desarrollado con </span> <i class="bi bi-heart-fill text-danger mx-1"></i> <span data-i18n="footer-by"> por </span> <span class="fw-bold text-white"> Jessica Angeles Resendiz Arroyo </span>
             </div>
             <div class="col-12 mb-1" data-i18n="footer-rights">
                 &copy; 2026 MI PORTAFOLIO. Todos los derechos reservados.
@@ -567,9 +340,11 @@
     </footer>
 
     <!-- SDK de EmailJS -->
+
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
 
-    <!-- Tu archivo JS principal -->
+    <!-- Archivo JS principal -->
+     
     <script src="assets/js/main.js"></script>
 
 </body>

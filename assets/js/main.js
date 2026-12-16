@@ -1,12 +1,17 @@
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+window.scrollTo(0, 0);
+window.addEventListener('pageshow', () => window.scrollTo(0, 0));
+window.addEventListener('beforeunload', () => window.scrollTo(0, 0));
+
 document.addEventListener('DOMContentLoaded', () => {
-
-    // Funciones que se ejecutan cada vez que cambia el idioma
-    // (la sección 4 de certificados se suscribe aquí).
     const languageHooks = [];
+    let applyLanguageRef = null;
 
-    // ==========================================
-    // 1. LÓGICA DE CAMBIO DE TEMA (LUNA / SOL)
-    // ==========================================
+/* ============================================
+   1. LÓGICA DE CAMBIO DE TEMA (LUNA / SOL)
+   ============================================ */
+
     const themeBtn = document.getElementById('theme-toggle');
     const themeIcon = document.getElementById('theme-icon');
 
@@ -33,9 +38,10 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // ==========================================
-    // 2. LÓGICA DE TRADUCCIÓN COMPLETA (ES / EN)
-    // ==========================================
+/* ============================================
+   2. LÓGICA DE TRADUCCIÓN COMPLETA (ES / EN)
+   ============================================ */
+
     const langBtn = document.getElementById('lang-toggle');
     const langText = document.getElementById('lang-text');
 
@@ -74,13 +80,23 @@ document.addEventListener('DOMContentLoaded', () => {
                 "p5-desc": "Plataforma web para la comercialización y venta de arreglos florales, ramos y detalles especiales, con catálogo dinámico de productos, navegación intuitiva y una interfaz optimizada para compras y cotizaciones en línea.",
 
                 /* Certificaciones y constancias */
+
                 "certs-title": "Certificaciones y Constancias",
                 "certs-subtitle": "Cursos y certificaciones que respaldan mi formación y mi aprendizaje continuo.",
                 "cert-btn": "Ver certificado",
                 "const-btn": "Ver constancia",
+                "att-btn": "Ver constancia de asistencia",
                 "badge-btn": "Ver insignia",
 
+                /* Acceso de administradora */
+
+                "admin-profile": "Perfil",
+                "admin-session": "Sesión de administradora",
+                "admin-open": "Abrir administrador",
+                "admin-hide": "Ocultar este acceso",
+
                 /* Traducciones de la sección de contacto */
+
                 "contact-quote-tagline": "HABLEMOS DE PROYECTOS",
                 "contact-quote-title": "Transformemos ideas complejas en código eficiente y elegante.",
                 "contact-quote-text": "Si buscas una desarrolladora Full Stack apasionada por la innovación, las buenas prácticas y la optimización de procesos, ¡me encantaría colaborar contigo!",
@@ -92,6 +108,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 "btn-send": "Enviar Mensaje",
 
                 /* Pie de página */
+
                 "footer-made": "Desarrollado con",
                 "footer-by": "por",
                 "footer-rights": "&copy; 2026 MI PORTAFOLIO. Todos los derechos reservados."
@@ -129,13 +146,23 @@ document.addEventListener('DOMContentLoaded', () => {
                 "p5-desc": "Web platform for selling floral arrangements, bouquets, and special gifts, with a dynamic product catalog, intuitive navigation, and an optimized interface for online shopping and quotes.",
 
                 /* Certifications and certificates */
+
                 "certs-title": "Certifications & Credentials",
                 "certs-subtitle": "Courses and certifications that support my training and my continuous learning.",
                 "cert-btn": "View certificate",
                 "const-btn": "View proof of completion",
+                "att-btn": "View attendance certificate",
                 "badge-btn": "View badge",
 
+                /* Admin access */
+
+                "admin-profile": "Profile",
+                "admin-session": "Administrator session",
+                "admin-open": "Open admin panel",
+                "admin-hide": "Hide this shortcut",
+
                 /* Traducciones de la sección de contacto */
+
                 "contact-quote-tagline": "LET'S TALK PROJECTS",
                 "contact-quote-title": "Let's transform complex ideas into efficient and elegant code.",
                 "contact-quote-text": "If you are looking for a Full Stack developer passionate about innovation, best practices, and process optimization, I would love to collaborate with you!",
@@ -147,6 +174,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 "btn-send": "Send Message",
 
                 /* Footer */
+
                 "footer-made": "Made with",
                 "footer-by": "by",
                 "footer-rights": "&copy; 2026 MY PORTFOLIO. All rights reserved."
@@ -158,11 +186,13 @@ document.addEventListener('DOMContentLoaded', () => {
         function applyLanguage(lang) {
             const dict = translations[lang] || translations.es;
 
-            // Idioma del documento y título de la pestaña
+            /* Idioma del documento y título de la pestaña */
+            
             document.documentElement.setAttribute('lang', lang);
             if (dict['doc-title']) document.title = dict['doc-title'];
 
-            // Textos
+            /* Textos */
+
             document.querySelectorAll('[data-i18n]').forEach(element => {
                 const key = element.getAttribute('data-i18n');
                 if (dict[key]) {
@@ -175,7 +205,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             });
 
-            // Atributos: tooltips (title), accesibilidad (aria-label) y texto alternativo (alt)
             document.querySelectorAll('[data-i18n-title]').forEach(el => {
                 const key = el.getAttribute('data-i18n-title');
                 if (dict[key]) el.setAttribute('title', dict[key]);
@@ -189,7 +218,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (dict[key]) el.setAttribute('alt', dict[key]);
             });
 
-            // Cambiar placeholders del formulario
             const emailInput = document.getElementById('user-email');
             const messageInput = document.getElementById('user-message');
             if (emailInput && messageInput) {
@@ -197,13 +225,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 messageInput.placeholder = lang === 'es' ? 'Escribe aquí tu mensaje...' : 'Write your message here...';
             }
 
-            // Indicador del botón (Muestra ES cuando está en EN y viceversa)
-            langText.textContent = lang === 'es' ? 'EN' : 'ES';
+            /* Indicador del botón (Muestra ES cuando está en EN y viceversa */
 
-            // Avisar a otras secciones (certificados: fechas, orden y botones)
+            langText.textContent = lang === 'es' ? 'EN' : 'ES';
             languageHooks.forEach(fn => fn(lang));
         }
 
+        applyLanguageRef = applyLanguage;
         applyLanguage(currentLang);
 
         langBtn.addEventListener('click', () => {
@@ -213,11 +241,11 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // =====================================================
-    // 3. ENVÍO DEL FORMULARIO CON EMAILJS + VALIDACIONES ANTI-SPAM
-    // =====================================================
-    // Si el SDK de EmailJS no carga (bloqueador de anuncios, sin conexión),
-    // el resto del portafolio sigue funcionando.
+/* ============================================
+   3. ENVÍO DEL FORMULARIO CON EMAILJS + VALID-
+   ACIONES ANTI-SPAM 
+   ============================================ */
+
     if (typeof emailjs !== 'undefined') {
         emailjs.init("pmJJUcYOx2BkDzWOf");
     }
@@ -232,13 +260,16 @@ document.addEventListener('DOMContentLoaded', () => {
             const emailValue = emailInput.value.trim().toLowerCase();
             const currentLang = localStorage.getItem('portfolio-lang') || 'es';
 
-            // 1. RegEx de sintaxis estándar
+            /* 1. RegEx de sintaxis eestándar */
+
             const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 
-            // 2. RegEx para detectar escritura aleatoria de consonantes (5 o más consonantes seguidas)
+            /* 2. RegEx para detectar escritura aleatoria de consonantes (5 o más consonantes seguidas) */
+            
             const gibberishRegex = /[bcdfghjklmnpqrstvwxyz]{5,}/i;
 
-            // 3. Lista negra de dominios temporales/desechables comunes
+            /* 3. Lista negra de dominios temporales/desechables comunes */
+  
             const disposableDomains = [
                 'yopmail.com', 'mailinator.com', '10minutemail.com', 'guerrillamail.com', 
                 'tempmail.com', 'dispostable.com', 'trashmail.com', 'sharklasers.com'
@@ -247,7 +278,8 @@ document.addEventListener('DOMContentLoaded', () => {
             const emailUser = emailValue.split('@')[0] || '';
             const emailDomain = emailValue.split('@')[1] || '';
 
-            // Validaciones secuenciales
+            /* Validaciones secuenciales */
+
             if (!emailRegex.test(emailValue)) {
                 const msg = currentLang === 'es'
                     ? 'Por favor, ingresa una dirección de correo electrónico válida.'
@@ -308,147 +340,350 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // =====================================================
-    // 4. CERTIFICADOS: TRADUCCIÓN, ORDEN ALFABÉTICO Y "VER MÁS"
-    //    Todo sale del propio HTML de cada tarjeta:
-    //      - Título: texto en español + data-en="traducción"
-    //      - Fecha:  se escribe una vez, ej. "05 Nov 2026"
-    //    Así un certificado nuevo nunca depende de claves en este archivo.
-    // =====================================================
-    const CERTS_VISIBLES = 2;
+/* ============================================
+   4. CERTIFICADOS: DATOS, TRADUCCIÓN, ORDEN
+   ALFABÉTICO Y "VER MÁS"
+   ============================================ */
+   
+    const CERTS_JSON = 'assets/data/certificados.json';
+    const MESES_ES = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
 
-    const certLabels = {
-        es: { more: 'Ver más', less: 'Ver menos' },
-        en: { more: 'Show more', less: 'Show less' }
-    };
+    const esc = (s) => String(s == null ? '' : s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 
-    const MESES = {
-        es: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'],
-        en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
-    };
-    const MES_INDICE = { ene: 0, feb: 1, mar: 2, abr: 3, may: 4, jun: 5, jul: 6, ago: 7, sep: 8, set: 8, oct: 9, nov: 10, dic: 11 };
-
-    // "05 Nov 2026" / "5 de noviembre de 2026" -> { day: '05', month: 10, year: '2026' }
-    function parseFechaEs(text) {
-        const m = /(\d{1,2})\s+(?:de\s+)?([A-Za-zÁÉÍÓÚáéíóúñÑ]+)\.?,?\s+(?:de\s+)?(\d{4})/.exec(text || '');
-        if (!m) return null;
-        const month = MES_INDICE[m[2].slice(0, 3).toLowerCase()];
-        if (month === undefined) return null;
-        return { day: m[1].padStart(2, '0'), month, year: m[3] };
+    function fechaIsoAEs(iso) {
+        const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || '');
+        return m ? `${m[3]} ${MESES_ES[Number(m[2]) - 1]} ${m[1]}` : '';
     }
 
-    // Guardar el texto original (español) de títulos y fechas
-    const certTitles = Array.from(document.querySelectorAll('.cert-info h3'));
-    const certDates = Array.from(document.querySelectorAll('.cert-date-text'));
-    [...certTitles, ...certDates].forEach((el) => { el.dataset.es = el.textContent.trim(); });
+    function tarjetaHtml(c) {
+        const titulo = c.titulo || {};
+        const fecha = fechaIsoAEs(c.fecha);
+        const claveBtn = c.tipo === 'asistencia' ? 'att-btn' : (c.tipo === 'constancia' ? 'const-btn' : 'cert-btn');
+        const textoBtn = c.tipo === 'asistencia' ? 'Ver constancia de asistencia' : (c.tipo === 'constancia' ? 'Ver constancia' : 'Ver certificado');
+        const enAttr = titulo.en ? ` data-en="${esc(titulo.en)}"` : '';
 
-    // Si copiaste una tarjeta y olvidaste cambiar data-en, se muestra el título en español
-    // en lugar de uno ajeno.
-    const traduccionesVistas = new Map();
-    certTitles.forEach((el) => {
-        const en = (el.dataset.en || '').trim();
-        if (!en) return;
-        const previo = traduccionesVistas.get(en);
-        if (previo !== undefined && previo !== el.dataset.es) {
-            console.warn(`[certificados] "${el.dataset.es}" repite el data-en de "${previo}". Se muestra en español.`);
-            delete el.dataset.en;
-        } else {
-            traduccionesVistas.set(en, el.dataset.es);
+        const botonArchivo = `<a href="${esc(c.archivo)}" class="btn-outline-rose cert-btn" target="_blank" rel="noopener noreferrer" data-i18n="${claveBtn}">
+                                    <i class="bi bi-patch-check-fill"></i> ${textoBtn}
+                                </a>`;
+        const botonInsignia = c.insignia
+            ? `<a href="${esc(c.insignia)}" class="btn-outline-rose cert-btn" target="_blank" rel="noopener noreferrer" data-i18n="badge-btn">
+                                    <i class="bi bi-award"></i> Ver insignia
+                                </a>`
+            : '';
+        const botones = botonInsignia
+            ? `<div class="cert-actions">${botonArchivo}${botonInsignia}</div>`
+            : botonArchivo;
+
+        return `<article class="glass-card cert-card">
+                            <div class="cert-thumb"><i class="bi bi-${esc(c.icono || 'award-fill')}"></i></div>
+                            <div class="cert-info">
+                                <h3${enAttr}> ${esc(titulo.es)} </h3>
+                                ${fecha ? `<span class="cert-date"><i class="bi bi-calendar3"></i> <span class="cert-date-text">${fecha}</span> </span>` : ''}
+                                ${botones}
+                            </div>
+                        </article>`;
+    }
+
+    /* Dibuja un bloque por institución con sus tarjetas */
+    
+    function dibujarCertificados(lista) {
+        const seccion = document.getElementById('certificates');
+        if (!seccion) return;
+
+        const porInstitucion = new Map();
+        lista.forEach((c) => {
+            if (!c || !c.institucion || !c.titulo || !c.titulo.es) return;
+            if (!porInstitucion.has(c.institucion)) porInstitucion.set(c.institucion, []);
+            porInstitucion.get(c.institucion).push(c);
+        });
+
+        const colador = new Intl.Collator('es', { sensitivity: 'base', numeric: true });
+        Array.from(porInstitucion.keys()).sort(colador.compare).forEach((nombre) => {
+            const cards = porInstitucion.get(nombre)
+                .sort((a, b) => colador.compare(a.titulo.es, b.titulo.es))
+                .map(tarjetaHtml).join('\n\n');
+            const grupo = document.createElement('div');
+            grupo.className = 'cert-group';
+            grupo.innerHTML = `
+                    <h3 class="cert-group-title"><i class="bi bi-building"></i> ${esc(nombre)} </h3>
+                    <div class="certs-grid">
+                        ${cards}
+                    </div>`;
+            seccion.appendChild(grupo);
+        });
+    }
+
+    function leerLocales() {
+        return new Promise((resolve) => {
+            try {
+                const q = indexedDB.open('portafolio-certs', 1);
+                q.onupgradeneeded = () => q.result.createObjectStore('certs', { keyPath: 'id' });
+                q.onerror = () => resolve([]);
+                q.onsuccess = () => {
+                    try {
+                        const r = q.result.transaction('certs').objectStore('certs').getAll();
+                        r.onsuccess = () => resolve((r.result || []).map((c) => ({
+                            ...c,
+                            archivo: c.archivoBlob ? URL.createObjectURL(c.archivoBlob) : c.archivo,
+                            insignia: c.insigniaBlob ? URL.createObjectURL(c.insigniaBlob) : c.insignia
+                        })));
+                        r.onerror = () => resolve([]);
+                    } catch (e) { resolve([]); }
+                };
+            } catch (e) { resolve([]); }
+        });
+    }
+
+    async function cargarCertificados() {
+        const locales = await leerLocales();
+        const unir = (publicados) => {
+            const ids = new Set(publicados.map((c) => c && c.id));
+            return publicados.concat(locales.filter((c) => !ids.has(c.id)));
+        };
+        try {
+            const resp = await fetch(CERTS_JSON, { cache: 'no-store' });
+            if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+            const datos = await resp.json();
+            return unir(Array.isArray(datos) ? datos : (datos.certificados || []));
+        } catch (err) {
+            console.error('[certificados] No se pudo leer ' + CERTS_JSON, err);
+            const seccion = document.getElementById('certificates');
+            if (seccion) {
+                const aviso = document.createElement('p');
+                aviso.className = 'certs-subtitle';
+                aviso.textContent = 'No se pudieron cargar los certificados. Abre el sitio desde un servidor (Live Server o GitHub Pages), no con doble clic en el archivo.';
+                seccion.appendChild(aviso);
+            }
+            return locales;
         }
+    }
+
+    cargarCertificados().then((lista) => {
+        dibujarCertificados(lista);
+        if (applyLanguageRef) applyLanguageRef(localStorage.getItem('portfolio-lang') || 'es');
+        iniciarCertificados();
     });
 
-    const certSection = document.getElementById('certificates');
-    const certGroups = [];
+    function iniciarCertificados() {
+        const CERTS_VISIBLES = 2;
 
-    document.querySelectorAll('.cert-group .certs-grid').forEach((grid) => {
-        const total = grid.querySelectorAll('.cert-card').length;
-        let btn = null;
+        const certLabels = {
+            es: { more: 'Ver más', less: 'Ver menos' },
+            en: { more: 'Show more', less: 'Show less' }
+        };
 
-        if (total > CERTS_VISIBLES) {
-            const wrap = document.createElement('div');
-            wrap.className = 'cert-more-wrap';
+        const MESES = {
+            es: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'],
+            en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+        };
+        const MES_INDICE = { ene: 0, feb: 1, mar: 2, abr: 3, may: 4, jun: 5, jul: 6, ago: 7, sep: 8, set: 8, oct: 9, nov: 10, dic: 11 };
 
-            btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'btn-outline-rose cert-more-btn';
-            btn.setAttribute('aria-expanded', 'false');
-            btn.innerHTML = '<span class="cert-more-text"></span><i class="bi bi-chevron-down"></i>';
-
-            wrap.appendChild(btn);
-            grid.insertAdjacentElement('afterend', wrap);
-
-            btn.addEventListener('click', () => {
-                const topAntes = btn.getBoundingClientRect().top;
-                const open = grid.classList.toggle('is-expanded');
-                btn.classList.toggle('is-open', open);
-                btn.setAttribute('aria-expanded', String(open));
-                renderCerts(localStorage.getItem('portfolio-lang') || 'es');
-                if (!open) {
-                    // Al contraer, mantener el botón en el mismo lugar de la pantalla
-                    const topDespues = btn.getBoundingClientRect().top;
-                    window.scrollBy({ top: topDespues - topAntes, left: 0, behavior: 'instant' });
-                }
-            });
+        function parseFechaEs(text) {
+            const m = /(\d{1,2})\s+(?:de\s+)?([A-Za-zÁÉÍÓÚáéíóúñÑ]+)\.?,?\s+(?:de\s+)?(\d{4})/.exec(text || '');
+            if (!m) return null;
+            const month = MES_INDICE[m[2].slice(0, 3).toLowerCase()];
+            if (month === undefined) return null;
+            return { day: m[1].padStart(2, '0'), month, year: m[3] };
         }
 
-        certGroups.push({ grid, btn });
-    });
+        /* Guarar el texto original (español) de títulos y feechas */
+        
+        const certTitles = Array.from(document.querySelectorAll('.cert-info h3'));
+        const certDates = Array.from(document.querySelectorAll('.cert-date-text'));
+        [...certTitles, ...certDates].forEach((el) => { el.dataset.es = el.textContent.trim(); });
 
-    function renderCerts(lang) {
-        const labels = certLabels[lang] || certLabels.es;
-        const collator = new Intl.Collator(lang, { sensitivity: 'base', numeric: true });
-
-        // Títulos: español (HTML) o su data-en
+        const traduccionesVistas = new Map();
         certTitles.forEach((el) => {
-            el.textContent = (lang === 'en' && el.dataset.en) ? el.dataset.en.trim() : el.dataset.es;
-        });
-
-        // Fechas: se reescriben en el formato del idioma activo
-        certDates.forEach((el) => {
-            const fecha = parseFechaEs(el.dataset.es);
-            if (fecha) {
-                el.textContent = lang === 'en'
-                    ? `${MESES.en[fecha.month]} ${fecha.day}, ${fecha.year}`
-                    : `${fecha.day} ${MESES.es[fecha.month]} ${fecha.year}`;
+            const en = (el.dataset.en || '').trim();
+            if (!en) return;
+            const previo = traduccionesVistas.get(en);
+            if (previo !== undefined && previo !== el.dataset.es) {
+                console.warn(`[certificados] "${el.dataset.es}" repite el data-en de "${previo}". Se muestra en español.`);
+                delete el.dataset.en;
             } else {
-                el.textContent = (lang === 'en' && el.dataset.en) ? el.dataset.en.trim() : el.dataset.es;
+                traduccionesVistas.set(en, el.dataset.es);
             }
         });
 
-        // Instituciones en orden alfabético
-        if (certSection) {
-            Array.from(certSection.querySelectorAll('.cert-group'))
-                .sort((a, b) => collator.compare(
-                    a.querySelector('.cert-group-title').textContent.trim(),
-                    b.querySelector('.cert-group-title').textContent.trim()
-                ))
-                .forEach((group) => certSection.appendChild(group));
-        }
+        const certSection = document.getElementById('certificates');
+        const certGroups = [];
 
-        certGroups.forEach(({ grid, btn }) => {
-            // Certificados de cada institución en orden alfabético (según el idioma mostrado)
-            const cards = Array.from(grid.querySelectorAll('.cert-card'));
-            cards.sort((a, b) => collator.compare(
-                a.querySelector('.cert-info h3').textContent.trim(),
-                b.querySelector('.cert-info h3').textContent.trim()
-            ));
+        document.querySelectorAll('.cert-group .certs-grid').forEach((grid) => {
+            const total = grid.querySelectorAll('.cert-card').length;
+            let btn = null;
 
-            // Solo los primeros quedan visibles; el resto se muestra con "Ver más"
-            cards.forEach((card, index) => {
-                grid.appendChild(card);
-                card.classList.toggle('cert-extra', index >= CERTS_VISIBLES);
+            if (total > CERTS_VISIBLES) {
+                const wrap = document.createElement('div');
+                wrap.className = 'cert-more-wrap';
+
+                btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'btn-outline-rose cert-more-btn';
+                btn.setAttribute('aria-expanded', 'false');
+                btn.innerHTML = '<span class="cert-more-text"></span><i class="bi bi-chevron-down"></i>';
+
+                wrap.appendChild(btn);
+                grid.insertAdjacentElement('afterend', wrap);
+
+                btn.addEventListener('click', () => {
+                    const topAntes = btn.getBoundingClientRect().top;
+                    const open = grid.classList.toggle('is-expanded');
+                    btn.classList.toggle('is-open', open);
+                    btn.setAttribute('aria-expanded', String(open));
+                    renderCerts(localStorage.getItem('portfolio-lang') || 'es');
+                    if (!open) {
+                        const topDespues = btn.getBoundingClientRect().top;
+                        window.scrollBy({ top: topDespues - topAntes, left: 0, behavior: 'instant' });
+                    }
+                });
+            }
+
+            certGroups.push({ grid, btn });
+        });
+
+        function renderCerts(lang) {
+            const labels = certLabels[lang] || certLabels.es;
+            const collator = new Intl.Collator(lang, { sensitivity: 'base', numeric: true });
+
+            /* Títulos: español (HTML) o su data-en */
+
+            certTitles.forEach((el) => {
+                el.textContent = (lang === 'en' && el.dataset.en) ? el.dataset.en.trim() : el.dataset.es;
             });
 
-            if (btn) {
-                const text = btn.querySelector('.cert-more-text');
-                if (text) {
-                    text.textContent = grid.classList.contains('is-expanded') ? labels.less : labels.more;
+            /* Fechas: se reescriben en el formato del idioma activo */
+
+            certDates.forEach((el) => {
+                const fecha = parseFechaEs(el.dataset.es);
+                if (fecha) {
+                    el.textContent = lang === 'en'
+                        ? `${MESES.en[fecha.month]} ${fecha.day}, ${fecha.year}`
+                        : `${fecha.day} ${MESES.es[fecha.month]} ${fecha.year}`;
+                } else {
+                    el.textContent = (lang === 'en' && el.dataset.en) ? el.dataset.en.trim() : el.dataset.es;
                 }
+            });
+
+            /* Instituciones en orden alfabético */
+
+            if (certSection) {
+                Array.from(certSection.querySelectorAll('.cert-group'))
+                    .sort((a, b) => collator.compare(
+                        a.querySelector('.cert-group-title').textContent.trim(),
+                        b.querySelector('.cert-group-title').textContent.trim()
+                    ))
+                    .forEach((group) => certSection.appendChild(group));
             }
-        });
+
+            certGroups.forEach(({ grid, btn }) => {
+                /* Certificados de cada institución en orden alfabético (según el idioma mostrado) */
+                const cards = Array.from(grid.querySelectorAll('.cert-card'));
+                cards.sort((a, b) => collator.compare(
+                    a.querySelector('.cert-info h3').textContent.trim(),
+                    b.querySelector('.cert-info h3').textContent.trim()
+                ));
+
+                /* Solo los primeros certificados quedan visibles; el resto se muestra con "Ver más" */
+
+                cards.forEach((card, index) => {
+                    grid.appendChild(card);
+                    card.classList.toggle('cert-extra', index >= CERTS_VISIBLES);
+                });
+
+                if (btn) {
+                    const text = btn.querySelector('.cert-more-text');
+                    if (text) {
+                        text.textContent = grid.classList.contains('is-expanded') ? labels.less : labels.more;
+                    }
+                }
+            });
+        }
+
+        languageHooks.push(renderCerts);
+        renderCerts(localStorage.getItem('portfolio-lang') || 'es');
     }
 
-    languageHooks.push(renderCerts);
-    renderCerts(localStorage.getItem('portfolio-lang') || 'es');
+/* ============================================
+   5. FLECHA FLOTANTE: BAJA AL FINAL O SUBE AL
+   INICIO
+   ============================================ */
+
+    (function flechaDesplazamiento() {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.id = 'scroll-fab';
+        btn.className = 'scroll-fab';
+        btn.innerHTML = '<i class="bi bi-arrow-down-short"></i>';
+        document.body.appendChild(btn);
+
+        const textos = {
+            es: { arriba: 'Ir al inicio', abajo: 'Ir al final' },
+            en: { arriba: 'Back to top', abajo: 'Go to bottom' }
+        };
+        const reducir = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        const estaAbajo = () => {
+            const max = document.documentElement.scrollHeight - window.innerHeight;
+            return window.scrollY > Math.min(300, max * 0.25);
+        };
+
+        function actualizar() {
+            const arriba = estaAbajo();
+            const lang = localStorage.getItem('portfolio-lang') || 'es';
+            const t = (textos[lang] || textos.es)[arriba ? 'arriba' : 'abajo'];
+            btn.classList.toggle('is-up', arriba);
+            btn.setAttribute('aria-label', t);
+            btn.setAttribute('title', t);
+        }
+
+        btn.addEventListener('click', () => {
+            const top = estaAbajo() ? 0 : document.documentElement.scrollHeight;
+            window.scrollTo({ top, left: 0, behavior: reducir ? 'auto' : 'smooth' });
+        });
+
+        let ticking = false;
+        window.addEventListener('scroll', () => {
+            if (ticking) return;
+            ticking = true;
+            requestAnimationFrame(() => { actualizar(); ticking = false; });
+        }, { passive: true });
+        window.addEventListener('resize', actualizar);
+        languageHooks.push(actualizar);
+        actualizar();
+    })();
+
+/* ============================================
+   6. ACCESO DE ADMINISTRADORA (círculo de per-
+   fil junto a "Certificaciones")
+   ============================================ */
+
+    (function accesoAdmin() {
+        const caja = document.getElementById('nav-admin');
+        const toggle = document.getElementById('admin-toggle');
+        const menu = document.getElementById('admin-menu');
+        const ocultar = document.getElementById('admin-hide');
+        if (!caja || !toggle || !menu) return;
+
+        let activo = false;
+        try { activo = localStorage.getItem('portfolio-admin') === '1'; } catch (e) {}
+        if (!activo) return;
+        caja.hidden = false;
+
+        const cerrar = () => { menu.hidden = true; toggle.setAttribute('aria-expanded', 'false'); };
+        toggle.addEventListener('click', () => {
+            const abrir = menu.hidden;
+            menu.hidden = !abrir;
+            toggle.setAttribute('aria-expanded', String(abrir));
+        });
+        document.addEventListener('pointerdown', (e) => { if (!caja.contains(e.target)) cerrar(); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') cerrar(); });
+        if (ocultar) ocultar.addEventListener('click', () => {
+            try { localStorage.removeItem('portfolio-admin'); } catch (e) {}
+            cerrar();
+            caja.hidden = true;
+        });
+    })();
 
 });
