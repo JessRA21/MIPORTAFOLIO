@@ -86,6 +86,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 "cert-btn": "Ver certificado",
                 "const-btn": "Ver constancia",
                 "att-btn": "Ver constancia de asistencia",
+                "rec-btn": "Ver reconocimiento",
+                "part-btn": "Ver reconocimiento de participación",
                 "badge-btn": "Ver insignia",
 
                 /* Acceso de administradora */
@@ -152,6 +154,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 "cert-btn": "View certificate",
                 "const-btn": "View proof of completion",
                 "att-btn": "View attendance certificate",
+                "rec-btn": "View recognition",
+                "part-btn": "View participation recognition",
                 "badge-btn": "View badge",
 
                 /* Admin access */
@@ -360,8 +364,13 @@ document.addEventListener('DOMContentLoaded', () => {
     function tarjetaHtml(c) {
         const titulo = c.titulo || {};
         const fecha = fechaIsoAEs(c.fecha);
-        const claveBtn = c.tipo === 'asistencia' ? 'att-btn' : (c.tipo === 'constancia' ? 'const-btn' : 'cert-btn');
-        const textoBtn = c.tipo === 'asistencia' ? 'Ver constancia de asistencia' : (c.tipo === 'constancia' ? 'Ver constancia' : 'Ver certificado');
+        const BOTONES = {
+            asistencia: ['att-btn', 'Ver constancia de asistencia'],
+            constancia: ['const-btn', 'Ver constancia'],
+            reconocimiento: ['rec-btn', 'Ver reconocimiento'],
+            participacion: ['part-btn', 'Ver reconocimiento de participación']
+        };
+        const [claveBtn, textoBtn] = BOTONES[c.tipo] || ['cert-btn', 'Ver certificado'];
         const enAttr = titulo.en ? ` data-en="${esc(titulo.en)}"` : '';
 
         const botonArchivo = `<a href="${esc(c.archivo)}" class="btn-outline-rose cert-btn" target="_blank" rel="noopener noreferrer" data-i18n="${claveBtn}">

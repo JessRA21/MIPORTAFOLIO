@@ -9,7 +9,7 @@
         ['shield-lock-fill', 'Ciberseguridad'], ['database-fill', 'Base de datos'],
         ['terminal-fill', 'Terminal'], ['bug-fill', 'Pruebas / QA'], ['kanban-fill', 'Gestión'],
         ['globe2', 'Web'], ['bar-chart-fill', 'Datos'], ['patch-check-fill', 'Verificado'],
-        ['calculator-fill', 'Pensamiento Lógico Matemático'], ['diagram-3-fill', 'Ingeniería de software']
+        ['calculator-fill', 'Pensamiento Lógico Matemático'], ['robot', 'Inteligencia Artificial']
     ];
     const collator = new Intl.Collator('es', { sensitivity: 'base' });
 
@@ -29,7 +29,7 @@
     let listaAbierta = false;
     const GRUPOS_VISIBLES = 3;
     const NEW = '__nueva__';
-    const TIPOS = { certificado: 'Certificado', constancia: 'Constancia', asistencia: 'Constancia de asistencia' };
+    const TIPOS = { certificado: 'Certificado', constancia: 'Constancia', asistencia: 'Constancia de asistencia', reconocimiento: 'Reconocimiento', participacion: 'Reconocimiento de participación' };
 
     /* Tema (comparte la preferencia del portafolio) */
 
@@ -161,7 +161,7 @@
             icono: c.icono || 'award-fill',
             titulo: { es: (c.titulo && c.titulo.es) || '', en: (c.titulo && c.titulo.en) || (c.titulo && c.titulo.es) || '' },
             fecha: c.fecha || '',
-            tipo: ['constancia', 'asistencia'].includes(c.tipo) ? c.tipo : 'certificado',
+            tipo: ['constancia', 'asistencia', 'reconocimiento', 'participacion'].includes(c.tipo) ? c.tipo : 'certificado',
             archivo: c.archivo || '',
             ...(c.insignia ? { insignia: c.insignia } : {})
         })) };
